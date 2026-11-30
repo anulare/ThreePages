@@ -87,6 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </style>
 </head>
 <body>
+    <p><a href="index.html">cofnij</a></p>
     <div class="login-container">
         <h2>Logowanie</h2>
 
