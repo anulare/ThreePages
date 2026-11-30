@@ -66,6 +66,17 @@ $users = $pdo->query("SELECT * FROM uzytkownicy ORDER BY id DESC")->fetchAll(PDO
             color: #ffebcd;
             margin-top: 0;
         }
+        p {
+            background-color: #7b907b;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        a {
+            color: #ffebcd;
+            text-decoration: none;
+            font-weight: bold;
+        }
         label {
             color: #ff4500;
             font-weight: bold;
@@ -133,7 +144,7 @@ $users = $pdo->query("SELECT * FROM uzytkownicy ORDER BY id DESC")->fetchAll(PDO
     </style>
 </head>
 <body>
-
+    <p><a href="index.html">cofnij</a></p>
     <div class="box">
         <h2><?= $editUser ? 'Edytuj rekord' : 'Dodaj nowy rekord' ?></h2>
         <form method="post" action="">
