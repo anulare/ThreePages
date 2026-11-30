@@ -94,7 +94,7 @@
     </style>
 </head>
 <body>
-    <p><a href="index.html">← cofnij</a></p>
+    <p><a href="index.html">cofnij</a></p>
 
     <table width="540" align="center" class="form-container">
         <tr>
