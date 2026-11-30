@@ -35,6 +35,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             background-color: #ffffff;
             color: #333;
         }
+        p {
+            background-color: #7b907b;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        a {
+            color: #ffebcd;
+            text-decoration: none;
+            font-weight: bold;
+        }
         .login-container {
             width: 360px;
             margin: 80px auto;
