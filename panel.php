@@ -50,6 +50,7 @@ if (!isset($_SESSION['zalogowany']) || $_SESSION['zalogowany'] !== true) {
     </style>
 </head>
 <body>
+    <p><a href="index.html">cofnij</a></p>
     <div class="panel-container">
         <h2>Witaj, <?= htmlspecialchars($_SESSION['user']) ?>!</h2>
         <p>To jest strona zabezpieczona dostępna tylko po zalogowaniu.</p>
