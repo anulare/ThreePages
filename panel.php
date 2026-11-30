@@ -24,6 +24,17 @@ if (!isset($_SESSION['zalogowany']) || $_SESSION['zalogowany'] !== true) {
             background-color: #ffffff;
             color: #333;
         }
+        p {
+            background-color: #7b907b;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        a {
+            color: #ffebcd;
+            text-decoration: none;
+            font-weight: bold;
+        }
         .panel-container {
             width: 460px;
             margin: 80px auto;
