@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="faktura.xsl"?>
+<faktura>
+    <numer>RR/12/2026</numer>
+    <dataWystawienia>07.12.2026</dataWystawienia>
+    <dataZakupu>05.12.2026</dataZakupu>
+
+    <sprzedawca>
+        <nazwa>Jan Kowalski</nazwa>
+        <adres>ul. Polna 12, 97-300 Piotrków Trybunalski</adres>
+        <nip>1234567890</nip>
+        <dokument>
+            <rodzaj>Dowód osobisty</rodzaj>
+            <seria>ABC</seria>
+            <nr>123456</nr>
+            <wydanyDnia>15.03.2020</wydanyDnia>
+            <przez>Prezydent Miasta Piotrkowa Trybunalskiego</przez>
+        </dokument>
+        <bank>Bank Spółdzielczy w Piotrkowie</bank>
+        <konto>12 3456 7890 1234 5678 9012 3456</konto>
+    </sprzedawca>
+
+    <nabywca>
+        <firma>AGRO-SKUP Sp. z o.o.</firma>
+        <adres>ul. Rolnicza 5, 90-001 Łódź</adres>
+        <nip>7271234567</nip>
+    </nabywca>
+
+    <terminPlatnosci>14 dni</terminPlatnosci>
+    <funduszPromocji nazwa="Fundusz Promocji Mleka">0</funduszPromocji>
+
+    <!-- Lista produktów: można dodawać/usuwać pozycje, wszystko przeliczy się samo -->
+    <produkty>
+        <produkt>
+            <nazwa>Pszenica konsumpcyjna</nazwa>
+            <klasa>kl. I</klasa>
+            <ilosc>1200</ilosc>
+            <jm>kg</jm>
+            <cena>0.95</cena>
+        </produkt>
+        <produkt>
+            <nazwa>Ziemniaki jadalne</nazwa>
+            <klasa>kl. II</klasa>
+            <ilosc>800</ilosc>
+            <jm>kg</jm>
+            <cena>1.20</cena>
+        </produkt>
+        <produkt>
+            <nazwa>Jabłka deserowe</nazwa>
+            <klasa>Ekstra</klasa>
+            <ilosc>350</ilosc>
+            <jm>kg</jm>
+            <cena>2.35</cena>
+        </produkt>
+        <produkt>
+            <nazwa>Mleko surowe</nazwa>
+            <klasa>kl. E</klasa>
+            <ilosc>500</ilosc>
+            <jm>l</jm>
+            <cena>2.10</cena>
+        </produkt>
+    </produkty>
+</faktura>
