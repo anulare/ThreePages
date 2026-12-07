@@ -2,6 +2,9 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
     <xsl:output method="html" encoding="UTF-8" indent="yes"/>
+    <!-- Login zalogowanego użytkownika (przekazuje faktura.php) -->
+    <xsl:param name="uzytkownik" select="''"/>
+
     <xsl:decimal-format name="pl" decimal-separator="," grouping-separator=" "/>
 
     <!-- ===== OBLICZENIA W XSL (wartości początkowe; potem liczy faktura.js) ===== -->
@@ -48,6 +51,14 @@
             <link rel="stylesheet" href="faktura.css"/>
         </head>
         <body>
+        <xsl:if test="$uzytkownik != ''">
+            <div class="pasek bez-druku">
+                Zalogowano jako <b><xsl:value-of select="$uzytkownik"/></b>
+                <form method="post" action="panel.php">
+                    <button type="submit" name="logout" class="przycisk jasny">Wyloguj</button>
+                </form>
+            </div>
+        </xsl:if>
         <div class="faktura">
 
             <div class="tytul">
