@@ -1,0 +1,171 @@
+/* ===== Faktura VAT RR - styl ===== */
+:root {
+    --czerwony: #c62828;
+    --czerwony-ciemny: #8e0000;
+    --czerwony-jasny: #fdecea;
+    --ramka: #e0b4b4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #f4f4f4;
+    font-family: "Montserrat", Arial, sans-serif;
+    color: #222;
+    font-size: 14px;
+}
+
+.faktura {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-top: 6px solid var(--czerwony);
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
+}
+
+/* Nagłówek */
+.tytul {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.tytul h1 { margin: 0; color: var(--czerwony); font-size: 28px; }
+.tytul label { flex-direction: row; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+.tytul #numer { width: 160px; }
+.oryginal { margin-left: auto; color: var(--czerwony); font-weight: 600; letter-spacing: 2px; }
+
+/* Pola formularza */
+fieldset {
+    border: 1px solid var(--ramka);
+    border-radius: 6px;
+    padding: 12px 15px 15px;
+    margin: 0;
+}
+legend {
+    color: var(--czerwony);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 0 6px;
+}
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+}
+input {
+    font: inherit;
+    font-size: 14px;
+    color: #222;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    background: #fff;
+}
+input:focus { outline: none; border-color: var(--czerwony); box-shadow: 0 0 0 2px var(--czerwony-jasny); }
+
+.podtytul { margin: 14px 0 0; font-weight: 600; font-size: 12px; color: var(--czerwony-ciemny); }
+.rzad { display: flex; gap: 10px; }
+.rzad label { flex: 1; }
+
+.strony { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Tabela produktów */
+table { border-collapse: collapse; width: 100%; }
+.produkty { margin-top: 25px; }
+.produkty th {
+    background: var(--czerwony);
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 8px 6px;
+    text-align: left;
+}
+.produkty td { border-bottom: 1px solid #eee; padding: 4px; }
+.produkty input { border-color: transparent; background: transparent; }
+.produkty input:hover { border-color: #ddd; }
+.produkty input:focus { border-color: var(--czerwony); background: #fff; }
+.produkty .lp { width: 40px; text-align: center; color: #888; }
+.produkty .ilosc, .produkty .cena { text-align: right; }
+.produkty td:nth-child(4) { width: 90px; }
+.produkty td:nth-child(5) { width: 60px; }
+.produkty td:nth-child(6) { width: 100px; }
+.wartosc { width: 120px; text-align: right; font-weight: 600; white-space: nowrap; }
+
+/* Przyciski */
+.przycisk {
+    font: inherit;
+    font-weight: 600;
+    background: var(--czerwony);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.przycisk:hover { background: var(--czerwony-ciemny); }
+.przycisk.jasny { background: #eee; color: #333; }
+.przycisk.jasny:hover { background: #ddd; }
+#dodaj { margin-top: 10px; }
+
+.usun {
+    background: none;
+    border: none;
+    color: #bbb;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+.usun:hover { color: var(--czerwony); }
+
+/* Podsumowanie */
+.dol { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; align-items: start; }
+.suma td { font-size: 13px; padding: 8px 10px; border-bottom: 1px solid #eee; }
+.suma td:last-child { text-align: right; white-space: nowrap; font-weight: 600; width: 130px; }
+.suma input { display: inline-block; width: 70px; padding: 3px 6px; text-align: right; }
+.suma .razem td {
+    background: var(--czerwony);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+}
+
+.oswiadczenie { margin-top: 25px; font-size: 12px; color: #555; }
+
+.podpisy { display: flex; justify-content: space-between; gap: 40px; margin-top: 50px; }
+.podpisy div {
+    flex: 1;
+    border-top: 1px dotted #888;
+    padding-top: 5px;
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+}
+
+.akcje { display: flex; justify-content: space-between; margin-top: 30px; }
+
+/* Wąski ekran */
+@media (max-width: 700px) {
+    .strony, .dol { grid-template-columns: 1fr; }
+}
+
+/* Wydruk: bez przycisków i ramek pól */
+@media print {
+    body { background: #fff; padding: 0; }
+    .faktura { box-shadow: none; }
+    .bez-druku { display: none !important; }
+    input { border-color: transparent !important; padding-left: 0; }
+}
