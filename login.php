@@ -1,20 +1,19 @@
 <?php
-session_start();
+require 'uzytkownicy.php';
 
-$hardcoded_login = 'admin';
-$hardcoded_pass = 'haslo123';
 $error = '';
 
-if (isset($_SESSION['zalogowany']) && $_SESSION['zalogowany'] === true) {
+if (czyZalogowany()) {
     header('Location: panel.php');
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $login = $_POST['login'] ?? '';
+    $login = trim($_POST['login'] ?? '');
     $pass = $_POST['password'] ?? '';
 
-    if ($login === $hardcoded_login && $pass === $hardcoded_pass) {
+    if (sprawdzLogowanie($login, $pass)) {
+        session_regenerate_id(true);
         $_SESSION['zalogowany'] = true;
         $_SESSION['user'] = $login;
         header('Location: panel.php');
@@ -95,6 +94,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin-bottom: 15px;
             text-align: center;
         }
+        .link {
+            text-align: center;
+            margin-top: 15px;
+            color: #ffebcd;
+        }
     </style>
 </head>
 <body>
@@ -108,13 +112,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="post" action="">
             <label for="login">Login:</label>
-            <input type="text" id="login" name="login" value="<?= htmlspecialchars($hardcoded_login) ?>">
+            <input type="text" id="login" name="login" required>
 
             <label for="password">Hasło:</label>
-            <input type="password" id="password" name="password" value="<?= htmlspecialchars($hardcoded_pass) ?>">
+            <input type="password" id="password" name="password" required>
 
             <input type="submit" value="Zaloguj się">
         </form>
+        <div class="link">Nie masz konta? <a href="rejestracja.php">Zarejestruj się</a></div>
     </div>
 </body>
 </html>
