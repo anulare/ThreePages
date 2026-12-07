@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="faktura.xsl"?>
 <faktura>
+    <!-- Polyfill XSLT: Chrome/Edge nie obsługują już XSLT, ten skrypt wykonuje transformację w JS -->
+    <script src="https://cdn.jsdelivr.net/npm/xslt-polyfill" xmlns="http://www.w3.org/1999/xhtml"></script>
+
     <numer>RR/12/2026</numer>
     <dataWystawienia>07.12.2026</dataWystawienia>
     <dataZakupu>05.12.2026</dataZakupu>
