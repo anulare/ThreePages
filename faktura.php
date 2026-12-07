@@ -1,7 +1,4 @@
 <?php
-// ===== Faktura dostępna tylko po zalogowaniu =====
-// Serwer sam łączy faktura.xml + faktura.xsl (XSLTProcessor w PHP)
-// i wysyła gotowy HTML - działa w każdej przeglądarce.
 require 'uzytkownicy.php';
 wymagajLogowania();
 
