@@ -1,5 +1,5 @@
 <?php
-session_start();
+require 'uzytkownicy.php';
 
 if (isset($_POST['logout'])) {
     session_unset();
@@ -8,10 +8,7 @@ if (isset($_POST['logout'])) {
     exit;
 }
 
-if (!isset($_SESSION['zalogowany']) || $_SESSION['zalogowany'] !== true) {
-    header('Location: login.php');
-    exit;
-}
+wymagajLogowania();
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -44,7 +41,8 @@ if (!isset($_SESSION['zalogowany']) || $_SESSION['zalogowany'] !== true) {
             text-align: center;
             color: #ffebcd;
         }
-        button {
+        button, .przycisk {
+            display: inline-block;
             background-color: #ff4500;
             color: white;
             padding: 12px 30px;
@@ -55,7 +53,7 @@ if (!isset($_SESSION['zalogowany']) || $_SESSION['zalogowany'] !== true) {
             cursor: pointer;
             margin-top: 20px;
         }
-        button:hover {
+        button:hover, .przycisk:hover {
             background-color: #cc3700;
         }
     </style>
@@ -65,6 +63,8 @@ if (!isset($_SESSION['zalogowany']) || $_SESSION['zalogowany'] !== true) {
     <div class="panel-container">
         <h2>Witaj, <?= htmlspecialchars($_SESSION['user']) ?>!</h2>
         <p>To jest strona zabezpieczona dostępna tylko po zalogowaniu.</p>
+
+        <div><a class="przycisk" href="faktura.php">Wypełnij fakturę VAT RR</a></div>
 
         <form method="post" action="">
             <button type="submit" name="logout">Wyloguj się</button>
