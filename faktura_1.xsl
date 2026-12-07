@@ -2,14 +2,11 @@
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
     <xsl:output method="html" encoding="UTF-8" indent="yes"/>
-    <!-- Login zalogowanego użytkownika (przekazuje faktura.php) -->
     <xsl:param name="uzytkownik" select="''"/>
 
     <xsl:decimal-format name="pl" decimal-separator="," grouping-separator=" "/>
 
-    <!-- ===== OBLICZENIA W XSL (wartości początkowe; potem liczy faktura.js) ===== -->
 
-    <!-- Suma ilość * cena dla wszystkich produktów (rekurencja - XSLT 1.0) -->
     <xsl:template name="sumaWartosci">
         <xsl:param name="produkty"/>
         <xsl:param name="suma" select="0"/>
@@ -41,7 +38,6 @@
         <xsl:value-of select="format-number($x, '# ##0,00', 'pl')"/> zł
     </xsl:template>
 
-    <!-- ===== STRONA ===== -->
     <xsl:template match="/faktura">
         <html lang="pl">
         <head>
@@ -67,7 +63,6 @@
                 <span class="oryginal">ORYGINAŁ</span>
             </div>
 
-            <!-- Strony faktury -->
             <div class="strony">
                 <fieldset>
                     <legend>Sprzedawca – rolnik ryczałtowy</legend>
@@ -97,7 +92,6 @@
                 </fieldset>
             </div>
 
-            <!-- Produkty -->
             <table class="produkty">
                 <thead>
                     <tr>
@@ -132,7 +126,6 @@
             </table>
             <button type="button" id="dodaj" class="przycisk bez-druku">+ Dodaj pozycję</button>
 
-            <!-- Płatność i podsumowanie -->
             <div class="dol">
                 <fieldset>
                     <legend>Płatność</legend>
