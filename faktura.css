@@ -1,4 +1,3 @@
-/* ===== Faktura VAT RR - styl ===== */
 :root {
     --czerwony: #c62828;
     --czerwony-ciemny: #8e0000;
@@ -27,7 +26,6 @@ body {
     box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
 }
 
-/* Pasek zalogowanego użytkownika */
 .pasek {
     max-width: 1000px;
     margin: 0 auto 10px;
@@ -40,7 +38,6 @@ body {
 .pasek form { margin: 0; }
 .pasek .przycisk { padding: 5px 14px; font-size: 13px; }
 
-/* Nagłówek */
 .tytul {
     display: flex;
     align-items: center;
@@ -53,7 +50,6 @@ body {
 .tytul #numer { width: 160px; }
 .oryginal { margin-left: auto; color: var(--czerwony); font-weight: 600; letter-spacing: 2px; }
 
-/* Pola formularza */
 fieldset {
     border: 1px solid var(--ramka);
     border-radius: 6px;
@@ -93,7 +89,6 @@ input:focus { outline: none; border-color: var(--czerwony); box-shadow: 0 0 0 2p
 
 .strony { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
-/* Tabela produktów */
 table { border-collapse: collapse; width: 100%; }
 .produkty { margin-top: 25px; }
 .produkty th {
@@ -115,7 +110,6 @@ table { border-collapse: collapse; width: 100%; }
 .produkty td:nth-child(6) { width: 100px; }
 .wartosc { width: 120px; text-align: right; font-weight: 600; white-space: nowrap; }
 
-/* Przyciski */
 .przycisk {
     font: inherit;
     font-weight: 600;
@@ -143,7 +137,6 @@ table { border-collapse: collapse; width: 100%; }
 }
 .usun:hover { color: var(--czerwony); }
 
-/* Podsumowanie */
 .dol { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; align-items: start; }
 .suma td { font-size: 13px; padding: 8px 10px; border-bottom: 1px solid #eee; }
 .suma td:last-child { text-align: right; white-space: nowrap; font-weight: 600; width: 130px; }
@@ -170,12 +163,12 @@ table { border-collapse: collapse; width: 100%; }
 
 .akcje { display: flex; justify-content: space-between; margin-top: 30px; }
 
-/* Wąski ekran */
+
 @media (max-width: 700px) {
     .strony, .dol { grid-template-columns: 1fr; }
 }
 
-/* Wydruk: bez przycisków i ramek pól */
+
 @media print {
     body { background: #fff; padding: 0; }
     .faktura { box-shadow: none; }
