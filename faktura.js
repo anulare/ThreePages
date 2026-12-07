@@ -1,16 +1,14 @@
-// ===== Faktura VAT RR - dynamiczne przeliczanie, dodawanie i usuwanie pozycji =====
+
 (function () {
 
     function init() {
         var tbody = document.getElementById('pozycje');
 
-        // "1234.5" lub "1234,5" -> liczba
         function liczba(el) {
             var n = parseFloat(String(el.value).replace(',', '.'));
             return isNaN(n) ? 0 : n;
         }
 
-        // 1234.5 -> "1 234,50 zł"
         function zl(n) {
             return n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
         }
@@ -19,7 +17,6 @@
             return Math.round(n * 100) / 100;
         }
 
-        // Przelicza wartości wierszy, numerację Lp. i podsumowanie
         function przelicz() {
             var netto = 0;
             var wiersze = tbody.rows;
@@ -45,7 +42,6 @@
             document.getElementById('naleznosc').textContent = zl(naleznosc);
         }
 
-        // Nowy, pusty wiersz tabeli
         function dodajWiersz() {
             var tr = document.createElement('tr');
             tr.innerHTML =
@@ -62,10 +58,8 @@
             tr.querySelector('.nazwa').focus();
         }
 
-        // Każda zmiana w dowolnym polu -> przeliczenie
         document.addEventListener('input', przelicz);
 
-        // Usuwanie wiersza (jeden nasłuchiwacz dla wszystkich przycisków ✕)
         tbody.addEventListener('click', function (e) {
             var przycisk = e.target.closest('.usun');
             if (przycisk) {
